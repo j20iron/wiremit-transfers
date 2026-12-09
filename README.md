@@ -5,13 +5,23 @@ minimum USD 2.00. Customer pays amount + fee. Amount must be 10-1,000.
 
 **Stack:** Python 3.12, FastAPI, PostgreSQL 16, Docker, GitHub Actions.
 
-## Where I focused and why
-Backend and DevOps. <!-- EDIT: say in your own words why you chose this -->
-I put most effort into correctness: money uses `Decimal`/`NUMERIC` (never floats),
-the database itself enforces the rules (CHECK constraints, a composite foreign key
-so a transfer's recipient must belong to its customer), and cancel is a single
-atomic `UPDATE ... WHERE status='PENDING'` so two requests cannot both win.
 
+ 
+## Where I focused and why
+Backend. The role is about building and maintaining transfers and payments
+APIs, so I put my time into making this one correct and safe:
+
+- Money uses Decimal/NUMERIC, never floats.
+- The database enforces the rules (CHECK constraints, and a composite foreign
+  key so a recipient must belong to the transfer's customer).
+- Cancelling is one atomic UPDATE ... WHERE status = 'PENDING', so two
+  requests cannot both succeed.
+- 32 automated tests run on every push through GitHub Actions, and the
+  service starts with one command using Docker.
+- Interactive API docs are available at /docs.
+
+I did not build a web or mobile screen. I chose a smaller service that is
+tested and that I can fully explain.
 ## Start the service
 Requires Docker.
 
